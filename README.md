@@ -316,6 +316,23 @@ steadybit apply -d ./chaos --dry-run      # what an apply would create or update
 steadybit apply -d ./chaos                # profiles, services, experiments, then schedules
 ```
 
+`diff` compares the files in the directory with the platform. It catches experiments that
+were changed or deleted on the platform.
+
+It doesn't see what exists only on the platform:
+
+- an experiment created in the UI
+- an experiment whose file was removed from the directory (`apply` creates and updates, but
+  never deletes)
+
+To catch these in CI as well, export into the repository and fail the job if Git reports any
+changes:
+
+```bash
+steadybit export --team ADM -d ./chaos
+test -z "$(git status --porcelain ./chaos)"
+```
+
 Keep the tenant's configuration in Git the same way: experiment templates, environments,
 teams, property definitions, hubs, integrations and custom service profiles, one directory
 each (`templates/`, `environments/`, `teams/`, `property-definitions/`, `hubs/`,
