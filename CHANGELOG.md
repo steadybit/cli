@@ -10,6 +10,7 @@
   and the old secret stops working at once. Use `access-token rotate`.
 - Updated dependencies, among them the generator of the API client (oapi-codegen v2.9.0)
   and its runtime, which include their latest security fixes.
+- Tables label the id column `ID` instead of `Id`.
 
 ## v6.5.0
 

@@ -56,7 +56,7 @@ func List(ctx context.Context, c *platform.Client, explicitType string) error {
 		fmt.Println("No hubs found.")
 		return nil
 	}
-	t := table.New(table.Column{Name: "id", Title: "Id", Alignment: table.Left}, table.Column{Name: "name", Title: "Name", Alignment: table.Left})
+	t := table.New(table.Column{Name: "id", Title: "ID", Alignment: table.Left}, table.Column{Name: "name", Title: "Name", Alignment: table.Left})
 	for _, h := range summaries.Hubs {
 		t.AddRow(table.Default, table.Cell("id", h.ID), table.Cell("name", h.HubName))
 	}

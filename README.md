@@ -475,7 +475,7 @@ whatever JSON a command prints, without jq installed:
 steadybit service list --team ADM --jq '.[] | "\(.id) \(.name)"'
 ```
 
-## Container Image
+## Container image
 
 You can also use the cli via our container image. `-e STEADYBIT_TOKEN` passes the token
 from your environment, so it stays out of the command and your shell history:

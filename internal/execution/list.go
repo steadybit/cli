@@ -193,7 +193,7 @@ func printRuns(raw []json.RawMessage, total int64) error {
 		return nil
 	}
 	t := table.New(
-		table.Column{Name: "id", Title: "Id"},
+		table.Column{Name: "id", Title: "ID"},
 		table.Column{Name: "experiment", Title: "Experiment", Alignment: table.Left},
 		table.Column{Name: "name", Title: "Name", Alignment: table.Left},
 		table.Column{Name: "state", Title: "State", Alignment: table.Left},
