@@ -273,7 +273,7 @@ func List(ctx context.Context, c *platform.Client, k Kind, explicitType string) 
 		return nil
 	}
 	t := table.New(
-		table.Column{Name: "id", Title: "Id", Alignment: table.Left},
+		table.Column{Name: "id", Title: "ID", Alignment: table.Left},
 		table.Column{Name: "name", Title: "Name", Alignment: table.Left},
 		table.Column{Name: "scope", Title: "Scope", Alignment: table.Left},
 		table.Column{Name: "team", Title: "Team", Alignment: table.Left},

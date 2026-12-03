@@ -208,7 +208,7 @@ func ListAssociations(ctx context.Context, c *platform.Client, o ListAssociation
 		return nil
 	}
 	t := table.New(
-		table.Column{Name: "id", Title: "Id", Alignment: table.Left},
+		table.Column{Name: "id", Title: "ID", Alignment: table.Left},
 		table.Column{Name: "key", Title: "Key", Alignment: table.Left},
 		table.Column{Name: "type", Title: "Type", Alignment: table.Left},
 		table.Column{Name: "for", Title: "For", Alignment: table.Left},

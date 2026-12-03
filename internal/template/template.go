@@ -71,7 +71,7 @@ func List(ctx context.Context, c *platform.Client, o ListOptions) error {
 		fmt.Println("No experiment templates found.")
 		return nil
 	}
-	t := table.New(table.Column{Name: "id", Title: "Id", Alignment: table.Left}, table.Column{Name: "templateTitle", Title: "Title", Alignment: table.Left})
+	t := table.New(table.Column{Name: "id", Title: "ID", Alignment: table.Left}, table.Column{Name: "templateTitle", Title: "Title", Alignment: table.Left})
 	for _, s := range summaries.Templates {
 		t.AddRow(table.Default, table.Cell("id", s.ID), table.Cell("templateTitle", s.TemplateTitle))
 	}

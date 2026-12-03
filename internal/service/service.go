@@ -82,7 +82,7 @@ func List(ctx context.Context, c *platform.Client, o ListOptions) error {
 		return nil
 	}
 	t := table.New(
-		table.Column{Name: "id", Title: "Id", Alignment: table.Left},
+		table.Column{Name: "id", Title: "ID", Alignment: table.Left},
 		table.Column{Name: "name", Title: "Name", Alignment: table.Left},
 		table.Column{Name: "team", Title: "Team", Alignment: table.Left},
 		table.Column{Name: "environment", Title: "Environment", Alignment: table.Left},

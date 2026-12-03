@@ -1,6 +1,6 @@
 # Contributing
 
-## Working Locally
+## Working locally
 
 ```sh
 git clone git@github.com:steadybit/cli.git
