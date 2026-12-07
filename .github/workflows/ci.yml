@@ -151,8 +151,9 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+          SNYK_ORG_ID: ${{ vars.SNYK_ORG_ID }}
           VERSION: ${{ steps.tags.outputs.version }}
-        run: snyk container monitor "steadybit/cli:$VERSION" --file=Dockerfile
+        run: snyk container monitor --org="$SNYK_ORG_ID" "steadybit/cli:$VERSION" --file=Dockerfile
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
@@ -202,7 +203,8 @@ jobs:
       - name: 'snyk monitor'
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        run: snyk monitor
+          SNYK_ORG_ID: ${{ vars.SNYK_ORG_ID }}
+        run: snyk monitor --org="$SNYK_ORG_ID"
 
   # The signed packages of a release, installed before they are published to the apt and yum
   # repositories. A job of its own, so that a failing upload leaves the release, the cask and
