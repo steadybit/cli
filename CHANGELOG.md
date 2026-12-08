@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v6.6.0
 
 - `access-token rotate` gives an access token a new secret without downtime. The token keeps
   its id, name, type, teams and expiry; `--grace-period` lets the previous secret keep working
