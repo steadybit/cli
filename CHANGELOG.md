@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v6.6.2
 
 - The GitHub Action installs the CLI on Windows runners again: Git Bash there no longer
   has `unzip`, so it unpacks the archive with PowerShell instead.
