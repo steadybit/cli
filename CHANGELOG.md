@@ -1,5 +1,10 @@
 # Changelog
 
+## v6.6.1
+
+- Updated dependencies, among them gojq (v0.12.21), which fixes how `--jq` compares large
+  numbers and how its assignment operators, `del` and `delpaths` treat values.
+
 ## v6.6.0
 
 - `access-token rotate` gives an access token a new secret without downtime. The token keeps
