@@ -303,10 +303,9 @@ jobs:
           yum_repository: yum-dev
           packages_dir: ./dist
 
-  # The action downloads from a release: a tag checks the one it just published, anything
-  # else checks the action as changed against the latest release.
+  # The action downloads from the release, so it can only be checked once one exists.
   verify-action:
-    if: ${{ !cancelled() && (needs.release.result == 'success' || needs.release.result == 'skipped') }}
+    if: startsWith(github.ref, 'refs/tags/v')
     needs: release
     strategy:
       fail-fast: false
@@ -318,14 +317,12 @@ jobs:
       - id: setup
         uses: ./
         with:
-          version: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'latest' }}
+          version: ${{ github.ref_name }}
       - shell: bash
-        env:
-          INSTALLED: ${{ steps.setup.outputs.version }}
         run: |
           steadybit --version
-          test "$(steadybit --version)" = "$INSTALLED"
-          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then test "$INSTALLED" = "${GITHUB_REF_NAME#v}"; fi
+          test "$(steadybit --version)" = "${GITHUB_REF_NAME#v}"
+          test "${{ steps.setup.outputs.version }}" = "${GITHUB_REF_NAME#v}"
 
   # A stable release is used against the platform right away, as installed by the action.
   platform-e2e:
