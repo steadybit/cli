@@ -172,6 +172,39 @@ func (e ActionAOQuantityRestriction) Valid() bool {
 	}
 }
 
+// Defines values for AuditLogTriggerChannel.
+const (
+	AuditLogTriggerChannelAPI              AuditLogTriggerChannel = "API"
+	AuditLogTriggerChannelCLI              AuditLogTriggerChannel = "CLI"
+	AuditLogTriggerChannelIDENTITYPROVIDER AuditLogTriggerChannel = "IDENTITY_PROVIDER"
+	AuditLogTriggerChannelMCP              AuditLogTriggerChannel = "MCP"
+	AuditLogTriggerChannelSTEADYBUDDY      AuditLogTriggerChannel = "STEADYBUDDY"
+	AuditLogTriggerChannelSYSTEM           AuditLogTriggerChannel = "SYSTEM"
+	AuditLogTriggerChannelUI               AuditLogTriggerChannel = "UI"
+)
+
+// Valid indicates whether the value is a known member of the AuditLogTriggerChannel enum.
+func (e AuditLogTriggerChannel) Valid() bool {
+	switch e {
+	case AuditLogTriggerChannelAPI:
+		return true
+	case AuditLogTriggerChannelCLI:
+		return true
+	case AuditLogTriggerChannelIDENTITYPROVIDER:
+		return true
+	case AuditLogTriggerChannelMCP:
+		return true
+	case AuditLogTriggerChannelSTEADYBUDDY:
+		return true
+	case AuditLogTriggerChannelSYSTEM:
+		return true
+	case AuditLogTriggerChannelUI:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for BatchPrincipalALPrincipalType.
 const (
 	BatchPrincipalALPrincipalTypeACCESSTOKEN BatchPrincipalALPrincipalType = "ACCESS_TOKEN"
@@ -1625,7 +1658,7 @@ type AccessTokensPageItemAO struct {
 	// Example: CQer2Oar
 	Id *string `json:"id,omitempty"`
 
-	// Name Name of the Access Token to document e.g. its purpose
+	// Name Name of the access token to document e.g. its purpose
 	//
 	// Example: CI/CD access token
 	Name *string `json:"name,omitempty"`
@@ -1792,7 +1825,7 @@ type AdvancedRadiusAO struct {
 
 // AdviceSummaryAO A pageable list of pieces of advice.
 //
-// Example: {"items":[{"advice":{"label":"Limit CPU Resources","status":"Validation needed","summary":"You already took action and configured a CPU limit. Validate your configuration via an experiment.","tags":["kubernetes","limit","cpu"],"type":"com.steadybit.extension_kubernetes.advice.k8s-cpu-limit"},"target":{"label":"gateway","reference":"prod-demo/steadybit-demo/gateway","type":"com.steadybit.extension_kubernetes.kubernetes-deployment"},"url":"https://platform.steadybit.com/permalink/advice/eyAiZW52..."},{"advice":{"label":"Requesting Reasonable CPU Resources","status":"Validation needed","summary":"You specified a CPU request that informs Kubernetes decision where to schedule your pods of *activemq*.\nPlease confirm that your requested CPU share is reasonable for your type of application.","tags":["kubernetes","request","cpu"],"type":"com.steadybit.extension_kubernetes.advice.k8s-cpu-request"},"target":{"label":"gateway","reference":"prod-demo/steadybit-demo/gateway","type":"com.steadybit.extension_kubernetes.kubernetes-deployment"},"url":"https://platform.steadybit.com/permalink/advice/eyAiZW52..."}],"nextOffset":3,"totalItems":108}
+// Example: {"items":[{"advice":{"label":"Limit CPU Resources","status":"VALIDATION_NEEDED","summary":"You already took action and configured a CPU limit. Validate your configuration via an experiment.","tags":["kubernetes","limit","cpu"],"type":"com.steadybit.extension_kubernetes.advice.k8s-cpu-limit"},"target":{"label":"gateway","reference":"prod-demo/steadybit-demo/gateway","type":"com.steadybit.extension_kubernetes.kubernetes-deployment"},"url":"https://platform.steadybit.com/permalink/advice/eyAiZW52..."},{"advice":{"label":"Requesting Reasonable CPU Resources","status":"VALIDATION_NEEDED","summary":"You specified a CPU request that informs Kubernetes decision where to schedule your pods of *activemq*.\nPlease confirm that your requested CPU share is reasonable for your type of application.","tags":["kubernetes","request","cpu"],"type":"com.steadybit.extension_kubernetes.advice.k8s-cpu-request"},"target":{"label":"gateway","reference":"prod-demo/steadybit-demo/gateway","type":"com.steadybit.extension_kubernetes.kubernetes-deployment"},"url":"https://platform.steadybit.com/permalink/advice/eyAiZW52..."}],"nextOffset":3,"totalItems":108}
 type AdviceSummaryAO struct {
 	Items *[]TargetAdviceAO `json:"items,omitempty"`
 
@@ -1850,12 +1883,31 @@ type AuditLogEntry struct {
 	Trigger *AuditLogTrigger `json:"trigger,omitempty"`
 }
 
-// AuditLogTrigger The trigger that caused the event to happen
+// AuditLogTrigger What caused the event: its channel, and for an HTTP_REQUEST the client's userAgent and ipAddress (personal data) and the X-Forwarded-For header (forwardedFor)
 //
-// Example: {"triggerType":"HTTP_REQUEST","userAgent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36"}
+// Example: {"autoMode":true,"channel":"STEADYBUDDY","conversationId":"jane.doe:1798455540821","ipAddress":"203.0.113.7","triggerType":"HTTP_REQUEST","userAgent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36"}
 type AuditLogTrigger struct {
+	// AutoMode Whether SteadyBuddy was in auto mode, acting without asking. Only for the channel STEADYBUDDY.
+	AutoMode *bool `json:"autoMode,omitempty"`
+
+	// Channel Where the event came from
+	//
+	// Example: UI
+	Channel AuditLogTriggerChannel `json:"channel"`
+
+	// ConversationId The SteadyBuddy conversation the event happened in. Only for the channel STEADYBUDDY.
+	ConversationId *string `json:"conversationId,omitempty"`
+
+	// TriggerType HTTP_REQUEST when a request caused the event, INTERNAL when the platform caused it on its own
+	//
+	// Example: HTTP_REQUEST
 	TriggerType string `json:"triggerType"`
 }
+
+// AuditLogTriggerChannel Where the event came from
+//
+// Example: UI
+type AuditLogTriggerChannel string
 
 // BaseExperimentStepAO A single step in a lane.
 //
@@ -1948,7 +2000,7 @@ type ComparableValueAO struct {
 
 // CreateAccessTokenRequestAO defines model for CreateAccessTokenRequestAO.
 type CreateAccessTokenRequestAO struct {
-	// Name Name of the Access Token to document its purpose
+	// Name Name of the access token to document its purpose
 	//
 	// Example: CI/CD access token
 	Name string `json:"name"`
@@ -1976,7 +2028,7 @@ type CreateAccessTokenRequestV2AO struct {
 	// Example: 2027-01-01T00:00:00Z
 	ExpiresAt *time.Time `json:"expiresAt,omitempty"`
 
-	// Name Name of the Access Token to document its purpose
+	// Name Name of the access token to document its purpose
 	//
 	// Example: CI/CD access token
 	Name string `json:"name"`
@@ -3518,7 +3570,7 @@ type ExperimentTemplatesImportAO struct {
 	// HubId ID of the hub to import templates from.
 	HubId openapi_types.UUID `json:"hubId"`
 
-	// TemplateIds Optional list of Template IDs to import into the platform. If not provided, all templates from the hub will be imported.
+	// TemplateIds Optional list of template IDs to import into the platform. If not provided, all templates from the hub will be imported.
 	TemplateIds *[]openapi_types.UUID `json:"templateIds,omitempty"`
 }
 
@@ -3526,7 +3578,7 @@ type ExperimentTemplatesImportAO struct {
 //
 // Example: {"environmentName":"Global","offset":0,"query":"k8s.cluster-name=sandbox-demo and k8s.namespace=steadybit-demo"}
 type GetAdviceApiRequestAO struct {
-	// EnvironmentName The name of the environment of which the pieces of Advice should be listed
+	// EnvironmentName The name of the environment of which the pieces of advice should be listed
 	//
 	// Example: Global
 	EnvironmentName string `json:"environmentName"`
@@ -3726,7 +3778,7 @@ type LandscapeViewAO struct {
 	// Example: Kubernetes by namespace
 	Name *string `json:"name,omitempty"`
 
-	// OpenOnTab The Explorer tab this view opens on. Omit it for the landscape, which is the default.
+	// OpenOnTab The explorer tab this view opens on. Omit it for the landscape, which is the default.
 	OpenOnTab *LandscapeViewAOOpenOnTab `json:"openOnTab,omitempty"`
 
 	// ShowAdvice Whether reliability advice is shown on the landscape.
@@ -3745,7 +3797,7 @@ type LandscapeViewAO struct {
 	Team string `json:"team"`
 }
 
-// LandscapeViewAOOpenOnTab The Explorer tab this view opens on. Omit it for the landscape, which is the default.
+// LandscapeViewAOOpenOnTab The explorer tab this view opens on. Omit it for the landscape, which is the default.
 type LandscapeViewAOOpenOnTab string
 
 // LandscapeViewColorByAO The color-by dimension: the attribute the targets are colored by, together with its advanced configuration.
@@ -3908,7 +3960,7 @@ type MemberAOManagedBy string
 // Example: OWNER
 type MemberAORole string
 
-// MemberUpdateAO Add a Member to a Team by providing the username or the email.
+// MemberUpdateAO Add a member to a team by providing the username or the email.
 //
 // Example: {"members":[{"email":"example@example.com","role":"MEMBER","username":"example"}]}
 type MemberUpdateAO struct {
@@ -4482,7 +4534,7 @@ type PropertyAssociationAO struct {
 	// Example: EXP-1
 	ExperimentKey *string `json:"experimentKey,omitempty"`
 
-	// Id Id of the Property-Association.
+	// Id Id of the property association.
 	Id openapi_types.UUID `json:"id"`
 
 	// Key The key of the property definition
@@ -4669,12 +4721,12 @@ type ServiceAO struct {
 	// Id The unique id of the service
 	Id *openapi_types.UUID `json:"id,omitempty"`
 
-	// LogoColor Color scheme of the logo used to identify the service in the Platform UI
+	// LogoColor Color scheme of the logo used to identify the service in the platform UI
 	//
 	// Example: orangeLight
 	LogoColor string `json:"logoColor"`
 
-	// LogoId Identifier of the logo used to identify the service in the Platform UI
+	// LogoId Identifier of the logo used to identify the service in the platform UI
 	//
 	// Example: service-router
 	LogoId string `json:"logoId"`
@@ -4689,7 +4741,7 @@ type ServiceAO struct {
 	// Example: {"EXAMPLE_CUSTOM_PROPERTY":"I like this service!"}
 	Properties *map[string]any `json:"properties,omitempty"`
 
-	// Query Query-Language predicate, specifies the targets belonging to this Service
+	// Query Query language predicate, specifies the targets belonging to this service
 	//
 	// Example: aws.account="123" OR aws.account="456"
 	Query string `json:"query"`
@@ -4704,7 +4756,7 @@ type ServiceAO struct {
 	// Example: ADM
 	Team string `json:"team"`
 
-	// Validations List of validations to be executed against the service
+	// Validations List of validations to be executed against the service. A validation takes no 'duration' parameter, even where its action requires one in an experiment: each experiment's service-validation step runs the validations for its own duration.
 	Validations []ExperimentStepActionAO `json:"validations"`
 
 	// Variables Variables owned by the service. Each value is either a constant string, an array of constant strings, or a select expression object. A select-expression value **must set `scope`** (`service` or `environment`) — the request is rejected otherwise. On `POST /api/services` (upsert): omitting this field leaves existing variables untouched, an empty object removes all of them.
@@ -4878,12 +4930,12 @@ type ServiceSummaryAO struct {
 	// Id The unique id of the service
 	Id *openapi_types.UUID `json:"id,omitempty"`
 
-	// LogoColor Color scheme of the logo used to identify the service in the Platform UI
+	// LogoColor Color scheme of the logo used to identify the service in the platform UI
 	//
 	// Example: blue
 	LogoColor *string `json:"logoColor,omitempty"`
 
-	// LogoId Identifier of the logo used to identify the service in the Platform UI
+	// LogoId Identifier of the logo used to identify the service in the platform UI
 	//
 	// Example: 1
 	LogoId *string `json:"logoId,omitempty"`
@@ -4901,7 +4953,7 @@ type ServiceSummaryAO struct {
 
 // SlackWebhookAO defines model for SlackWebhookAO.
 type SlackWebhookAO struct {
-	// Channel The name of the slack channel
+	// Channel The name of the Slack channel
 	//
 	// Example: #steadybit-notifications
 	Channel string `json:"channel"`
@@ -4929,7 +4981,7 @@ type SlackWebhookAO struct {
 	// Example: ["experiment.execution.created","experiment.execution.completed"]
 	Events *[]string `json:"events,omitempty"`
 
-	// IconUrl The icon URL of the slack channel, defaults to the Steadybit logo.
+	// IconUrl The icon URL of the Slack channel, defaults to the Steadybit logo.
 	//
 	// Example: https://platform.steadybit.com/assets/logo512.png
 	IconUrl *string `json:"iconUrl,omitempty"`
@@ -4954,7 +5006,7 @@ type SlackWebhookAO struct {
 	// Example: ADM
 	Team *string `json:"team,omitempty"`
 
-	// Url The Slack webhook url
+	// Url The Slack webhook URL
 	//
 	// Example: https://hooks.slack.com/services/<redacted>
 	Url string `json:"url"`
@@ -4972,7 +5024,7 @@ type SlackWebhookAOScope string
 
 // SlackWebhookUpsertAO defines model for SlackWebhookUpsertAO.
 type SlackWebhookUpsertAO struct {
-	// Channel The name of the slack channel
+	// Channel The name of the Slack channel
 	//
 	// Example: #steadybit-notifications
 	Channel string `json:"channel"`
@@ -5000,7 +5052,7 @@ type SlackWebhookUpsertAO struct {
 	// Example: ["experiment.execution.created","experiment.execution.completed"]
 	Events *[]string `json:"events,omitempty"`
 
-	// IconUrl The icon URL of the slack channel, defaults to the Steadybit logo.
+	// IconUrl The icon URL of the Slack channel, defaults to the Steadybit logo.
 	//
 	// Example: https://platform.steadybit.com/assets/logo512.png
 	IconUrl *string `json:"iconUrl,omitempty"`
@@ -5025,7 +5077,7 @@ type SlackWebhookUpsertAO struct {
 	// Example: ADM
 	Team *string `json:"team,omitempty"`
 
-	// Url The Slack webhook url
+	// Url The Slack webhook URL
 	//
 	// Example: https://hooks.slack.com/services/<redacted>
 	Url string `json:"url"`
@@ -5071,11 +5123,11 @@ type TargetAO struct {
 
 // TargetAdviceAO A pageable list of pieces of advice.
 //
-// Example: {"advice":{"label":"Limit CPU Resources","status":"Validation needed","summary":"You already took action and configured a CPU limit. Validate your configuration via an experiment.","tags":["kubernetes","limit","cpu"],"type":"com.steadybit.extension_kubernetes.advice.k8s-cpu-limit"},"target":{"label":"gateway","reference":"prod-demo/steadybit-demo/gateway","type":"com.steadybit.extension_kubernetes.kubernetes-deployment"},"url":"https://platform.steadybit.com/permalink/advice/eyAiZW52..."}
+// Example: {"advice":{"label":"Limit CPU Resources","status":"VALIDATION_NEEDED","summary":"You already took action and configured a CPU limit. Validate your configuration via an experiment.","tags":["kubernetes","limit","cpu"],"type":"com.steadybit.extension_kubernetes.advice.k8s-cpu-limit"},"target":{"label":"gateway","reference":"prod-demo/steadybit-demo/gateway","type":"com.steadybit.extension_kubernetes.kubernetes-deployment"},"url":"https://platform.steadybit.com/permalink/advice/eyAiZW52..."}
 type TargetAdviceAO struct {
 	// Advice Summary of a single advice for the referenced target
 	//
-	// Example: {"label":"Limit CPU Resources","status":"Validation needed","summary":"You already took action and configured a CPU limit. Validate your configuration via an experiment.","tags":["kubernetes","limit","cpu"],"type":"com.steadybit.extension_kubernetes.advice.k8s-cpu-limit"}
+	// Example: {"label":"Limit CPU Resources","status":"VALIDATION_NEEDED","summary":"You already took action and configured a CPU limit. Validate your configuration via an experiment.","tags":["kubernetes","limit","cpu"],"type":"com.steadybit.extension_kubernetes.advice.k8s-cpu-limit"}
 	Advice *TargetAdviceAdvicePartAO `json:"advice,omitempty"`
 
 	// Target A reference to identify the target for a given advice
@@ -5091,16 +5143,16 @@ type TargetAdviceAO struct {
 
 // TargetAdviceAdvicePartAO Summary of a single advice for the referenced target
 //
-// Example: {"label":"Limit CPU Resources","status":"Validation needed","summary":"You already took action and configured a CPU limit. Validate your configuration via an experiment.","tags":["kubernetes","limit","cpu"],"type":"com.steadybit.extension_kubernetes.advice.k8s-cpu-limit"}
+// Example: {"label":"Limit CPU Resources","status":"VALIDATION_NEEDED","summary":"You already took action and configured a CPU limit. Validate your configuration via an experiment.","tags":["kubernetes","limit","cpu"],"type":"com.steadybit.extension_kubernetes.advice.k8s-cpu-limit"}
 type TargetAdviceAdvicePartAO struct {
 	// Label Human readable label of the advice
 	//
 	// Example: Limit CPU Resources
 	Label *string `json:"label,omitempty"`
 
-	// Status Current status of the advice applied to the referenced target. One of 'Action Needed', 'Validation needed', 'Implemented'.
+	// Status Current status of the advice applied to the referenced target. One of `ACTION_NEEDED`, `VALIDATION_NEEDED`, `IMPLEMENTED`.
 	//
-	// Example: Validation needed
+	// Example: VALIDATION_NEEDED
 	Status *string `json:"status,omitempty"`
 
 	// Summary Summary of the advice to describe the current status and next step.
@@ -5328,12 +5380,12 @@ type TeamAO struct {
 	// Example: ADM
 	Key string `json:"key"`
 
-	// LogoColor Color scheme of the logo used to identify the team in the Platform UI
+	// LogoColor Color scheme of the logo used to identify the team in the platform UI
 	//
 	// Example: cyanDark
 	LogoColor *string `json:"logoColor,omitempty"`
 
-	// LogoId Identifier of the logo used to identify the team in the Platform UI
+	// LogoId Identifier of the logo used to identify the team in the platform UI
 	//
 	// Example: 1
 	LogoId *string `json:"logoId,omitempty"`
@@ -5811,7 +5863,7 @@ type UpsertLandscapeViewAO struct {
 	// Example: Kubernetes by namespace
 	Name *string `json:"name,omitempty"`
 
-	// OpenOnTab The Explorer tab this view opens on. Omit it for the landscape, which is the default.
+	// OpenOnTab The explorer tab this view opens on. Omit it for the landscape, which is the default.
 	OpenOnTab *UpsertLandscapeViewAOOpenOnTab `json:"openOnTab,omitempty"`
 
 	// ShowAdvice Whether reliability advice is shown on the landscape.
@@ -5830,7 +5882,7 @@ type UpsertLandscapeViewAO struct {
 	Team string `json:"team"`
 }
 
-// UpsertLandscapeViewAOOpenOnTab The Explorer tab this view opens on. Omit it for the landscape, which is the default.
+// UpsertLandscapeViewAOOpenOnTab The explorer tab this view opens on. Omit it for the landscape, which is the default.
 type UpsertLandscapeViewAOOpenOnTab string
 
 // UpsertPropertyAssociationAO A property association upsert.
@@ -5852,7 +5904,7 @@ type UpsertPropertyAssociationAO struct {
 	// Example: EXP-1
 	ExperimentKey *string `json:"experimentKey,omitempty"`
 
-	// Id Id of an existing Property-Association. A new association will be created if no id is provided or no matching association could be found
+	// Id Id of an existing property association. A new association will be created if no id is provided or no matching association could be found
 	Id *openapi_types.UUID `json:"id,omitempty"`
 
 	// Key The key of the property definition
@@ -5947,12 +5999,12 @@ type UpsertServiceAO struct {
 	// Id The unique id of the service, will be created if not provided
 	Id *openapi_types.UUID `json:"id,omitempty"`
 
-	// LogoColor Color scheme of the logo used to identify the service in the Platform UI
+	// LogoColor Color scheme of the logo used to identify the service in the platform UI
 	//
 	// Example: orangeLight
 	LogoColor string `json:"logoColor"`
 
-	// LogoId Identifier of the logo used to identify the service in the Platform UI
+	// LogoId Identifier of the logo used to identify the service in the platform UI
 	//
 	// Example: service-router
 	LogoId string `json:"logoId"`
@@ -5967,7 +6019,7 @@ type UpsertServiceAO struct {
 	// Example: {"EXAMPLE_CUSTOM_PROPERTY":"I like this service!"}
 	Properties *map[string]any `json:"properties,omitempty"`
 
-	// Query Query-Language predicate, specifies the targets belonging to this Service
+	// Query Query language predicate, specifies the targets belonging to this service
 	//
 	// Example: aws.account="123" OR aws.account="456"
 	Query string `json:"query"`
@@ -5982,7 +6034,7 @@ type UpsertServiceAO struct {
 	// Example: ADM
 	Team string `json:"team"`
 
-	// Validations List of validations to be executed against the service
+	// Validations List of validations to be executed against the service. A validation takes no 'duration' parameter, even where its action requires one in an experiment: each experiment's service-validation step runs the validations for its own duration.
 	Validations []ExperimentStepActionAO `json:"validations"`
 
 	// Variables Variables owned by the service. Each value is either a constant string, an array of constant strings, or a select expression object. A select-expression value **must set `scope`** (`service` or `environment`) — the request is rejected otherwise. On `POST /api/services` (upsert): omitting this field leaves existing variables untouched, an empty object removes all of them.
@@ -6050,12 +6102,12 @@ type UpsertTeamAO struct {
 	// Example: ADM
 	Key string `json:"key"`
 
-	// LogoColor Color scheme of the logo used to identify the team in the Platform UI
+	// LogoColor Color scheme of the logo used to identify the team in the platform UI
 	//
 	// Example: cyanDark
 	LogoColor *string `json:"logoColor,omitempty"`
 
-	// LogoId Identifier of the logo used to identify the team in the Platform UI
+	// LogoId Identifier of the logo used to identify the team in the platform UI
 	//
 	// Example: 1
 	LogoId *string `json:"logoId,omitempty"`
@@ -6269,7 +6321,7 @@ type FindParams struct {
 
 // ForwardToPlatformParams defines parameters for ForwardToPlatform.
 type ForwardToPlatformParams struct {
-	// TenantKey Key of the Steadybit tenant. You can get the key from the Platform URL or by asking the Steadybit team
+	// TenantKey Key of the Steadybit tenant. You can get the key from the platform URL or by asking the Steadybit team
 	TenantKey string `form:"tenantKey" json:"tenantKey"`
 
 	// Tag Tag that identifies the experiment. This is used to identify whether an experiment was already created for these tag or not. Can be e.g. an incident or ticket identifier of pager duty or JIRA
@@ -6282,7 +6334,7 @@ type ForwardToPlatformParams struct {
 
 // GetLinkedBadgeParams defines parameters for GetLinkedBadge.
 type GetLinkedBadgeParams struct {
-	// TenantKey Key of the Steadybit tenant (only for SaaS customers). You can get the key from the Platform URL or by asking the Steadybit team
+	// TenantKey Key of the Steadybit tenant (only for SaaS customers). You can get the key from the platform URL or by asking the Steadybit team
 	TenantKey string `form:"tenantKey" json:"tenantKey"`
 
 	// ExternalReference External reference that identifies the experiment. This is used to identify whether an experiment was already created for that reference or not. Can be e.g. an incident or ticket identifier of pager duty or JIRA
@@ -6343,7 +6395,7 @@ type GetExperimentsParams struct {
 	// Kind Filter results by experiments using an action with the specified kind. If multiple kinds are specified, all of them needs to be used in the experiment
 	Kind *[]GetExperimentsParamsKind `form:"kind,omitempty" json:"kind,omitempty"`
 
-	// Service Filter results by experiments linked to the given Service. If multiple services are specified, the experiment needs to be linked to all of them
+	// Service Filter results by experiments linked to the given service. If multiple services are specified, the experiment needs to be linked to all of them
 	Service *[]string `form:"service,omitempty" json:"service,omitempty"`
 
 	// FreeTextPhrases Filter results via free text phrases searching for experiment name, key, property values, and 10 last run ids
@@ -6466,7 +6518,7 @@ type UpdateExperimentByTemplateParams struct {
 
 // GetExperimentBadgeParams defines parameters for GetExperimentBadge.
 type GetExperimentBadgeParams struct {
-	// TenantKey Key of the Steadybit tenant (only for SaaS customers). You can get the key from the Platform URL or by asking the Steadybit team
+	// TenantKey Key of the Steadybit tenant (only for SaaS customers). You can get the key from the platform URL or by asking the Steadybit team
 	TenantKey string `form:"tenantKey" json:"tenantKey"`
 
 	// Scale Optional parameter in case you need to scale the svg image. Defaults to 1
@@ -6552,7 +6604,7 @@ type GetAssociationsParams struct {
 	// Key Filter association based on a single property definition key
 	Key *string `form:"key,omitempty" json:"key,omitempty"`
 
-	// ExperimentKey Filter association that are explicitly assigned to the given experimentKey. (There might still be associations for ALL Experiment Designs)
+	// ExperimentKey Filter association that are explicitly assigned to the given experimentKey. (There might still be associations for all experiment designs)
 	ExperimentKey *string `form:"experimentKey,omitempty" json:"experimentKey,omitempty"`
 
 	// ServiceId Filter association that are explicitly assigned to the given serviceId. (There might still be associations for ALL Services)
@@ -13569,41 +13621,41 @@ type ClientInterface interface {
 	// Corresponds with GET /api/integrations/preflight/{id} (the `GetPreflightWebhook` operationId).
 	GetPreflightWebhook(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetSlackIntegrations Fetch a list of slack integrations
+	// GetSlackIntegrations Fetch a list of Slack integrations
 	//
-	// Get a list of all existing slack integrations.
+	// Get a list of all existing Slack integrations.
 	//
 	// Corresponds with GET /api/integrations/slack (the `GetSlackIntegrations` operationId).
 	GetSlackIntegrations(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpsertSlackIntegrationWithBody Create or update a slack integration
+	// UpsertSlackIntegrationWithBody Create or update a Slack integration
 	//
-	// Insert or update a slack integration. With an `id`, that slack integration is updated; without one, a new slack integration is created.<br/>This endpoint requires an admin-token and can't be used with a team-based token.
+	// Insert or update a Slack integration. With an `id`, that Slack integration is updated; without one, a new Slack integration is created.<br/>This endpoint requires an admin-token and can't be used with a team-based token.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/integrations/slack (the `UpsertSlackIntegration` operationId).
 	UpsertSlackIntegrationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpsertSlackIntegration Create or update a slack integration
+	// UpsertSlackIntegration Create or update a Slack integration
 	//
-	// Insert or update a slack integration. With an `id`, that slack integration is updated; without one, a new slack integration is created.<br/>This endpoint requires an admin-token and can't be used with a team-based token.
+	// Insert or update a Slack integration. With an `id`, that Slack integration is updated; without one, a new Slack integration is created.<br/>This endpoint requires an admin-token and can't be used with a team-based token.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/integrations/slack (the `UpsertSlackIntegration` operationId).
 	UpsertSlackIntegration(ctx context.Context, body UpsertSlackIntegrationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteSlackIntegration Delete slack integration
+	// DeleteSlackIntegration Delete Slack integration
 	//
-	// Remove the given slack integration from the Steadybit platform.
+	// Remove the given Slack integration from the Steadybit platform.
 	//
 	// Corresponds with DELETE /api/integrations/slack/{id} (the `DeleteSlackIntegration` operationId).
 	DeleteSlackIntegration(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetSlackIntegration Fetch a single slack integration
+	// GetSlackIntegration Fetch a single Slack integration
 	//
-	// Get all details of a single slack integration.
+	// Get all details of a single Slack integration.
 	//
 	// Corresponds with GET /api/integrations/slack/{id} (the `GetSlackIntegration` operationId).
 	GetSlackIntegration(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -16236,9 +16288,9 @@ func (c *Client) GetPreflightWebhook(ctx context.Context, id openapi_types.UUID,
 	return c.Client.Do(req)
 }
 
-// GetSlackIntegrations Fetch a list of slack integrations
+// GetSlackIntegrations Fetch a list of Slack integrations
 //
-// Get a list of all existing slack integrations.
+// Get a list of all existing Slack integrations.
 //
 // Corresponds with GET /api/integrations/slack (the `GetSlackIntegrations` operationId).
 func (c *Client) GetSlackIntegrations(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -16253,9 +16305,9 @@ func (c *Client) GetSlackIntegrations(ctx context.Context, reqEditors ...Request
 	return c.Client.Do(req)
 }
 
-// UpsertSlackIntegrationWithBody Create or update a slack integration
+// UpsertSlackIntegrationWithBody Create or update a Slack integration
 //
-// Insert or update a slack integration. With an `id`, that slack integration is updated; without one, a new slack integration is created.<br/>This endpoint requires an admin-token and can't be used with a team-based token.
+// Insert or update a Slack integration. With an `id`, that Slack integration is updated; without one, a new Slack integration is created.<br/>This endpoint requires an admin-token and can't be used with a team-based token.
 //
 // Takes any type of body and a specified content type.
 //
@@ -16272,9 +16324,9 @@ func (c *Client) UpsertSlackIntegrationWithBody(ctx context.Context, contentType
 	return c.Client.Do(req)
 }
 
-// UpsertSlackIntegration Create or update a slack integration
+// UpsertSlackIntegration Create or update a Slack integration
 //
-// Insert or update a slack integration. With an `id`, that slack integration is updated; without one, a new slack integration is created.<br/>This endpoint requires an admin-token and can't be used with a team-based token.
+// Insert or update a Slack integration. With an `id`, that Slack integration is updated; without one, a new Slack integration is created.<br/>This endpoint requires an admin-token and can't be used with a team-based token.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -16291,9 +16343,9 @@ func (c *Client) UpsertSlackIntegration(ctx context.Context, body UpsertSlackInt
 	return c.Client.Do(req)
 }
 
-// DeleteSlackIntegration Delete slack integration
+// DeleteSlackIntegration Delete Slack integration
 //
-// Remove the given slack integration from the Steadybit platform.
+// Remove the given Slack integration from the Steadybit platform.
 //
 // Corresponds with DELETE /api/integrations/slack/{id} (the `DeleteSlackIntegration` operationId).
 func (c *Client) DeleteSlackIntegration(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -16308,9 +16360,9 @@ func (c *Client) DeleteSlackIntegration(ctx context.Context, id openapi_types.UU
 	return c.Client.Do(req)
 }
 
-// GetSlackIntegration Fetch a single slack integration
+// GetSlackIntegration Fetch a single Slack integration
 //
-// Get all details of a single slack integration.
+// Get all details of a single Slack integration.
 //
 // Corresponds with GET /api/integrations/slack/{id} (the `GetSlackIntegration` operationId).
 func (c *Client) GetSlackIntegration(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -26329,45 +26381,45 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/integrations/preflight/{id} (the `GetPreflightWebhook` operationId).
 	GetPreflightWebhookWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetPreflightWebhookResponse, error)
 
-	// GetSlackIntegrationsWithResponse Fetch a list of slack integrations
+	// GetSlackIntegrationsWithResponse Fetch a list of Slack integrations
 	//
-	// Get a list of all existing slack integrations.
+	// Get a list of all existing Slack integrations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/integrations/slack (the `GetSlackIntegrations` operationId).
 	GetSlackIntegrationsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetSlackIntegrationsResponse, error)
 
-	// UpsertSlackIntegrationWithBodyWithResponse Create or update a slack integration
+	// UpsertSlackIntegrationWithBodyWithResponse Create or update a Slack integration
 	//
-	// Insert or update a slack integration. With an `id`, that slack integration is updated; without one, a new slack integration is created.<br/>This endpoint requires an admin-token and can't be used with a team-based token.
+	// Insert or update a Slack integration. With an `id`, that Slack integration is updated; without one, a new Slack integration is created.<br/>This endpoint requires an admin-token and can't be used with a team-based token.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/integrations/slack (the `UpsertSlackIntegration` operationId).
 	UpsertSlackIntegrationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpsertSlackIntegrationResponse, error)
 
-	// UpsertSlackIntegrationWithResponse Create or update a slack integration
+	// UpsertSlackIntegrationWithResponse Create or update a Slack integration
 	//
-	// Insert or update a slack integration. With an `id`, that slack integration is updated; without one, a new slack integration is created.<br/>This endpoint requires an admin-token and can't be used with a team-based token.
+	// Insert or update a Slack integration. With an `id`, that Slack integration is updated; without one, a new Slack integration is created.<br/>This endpoint requires an admin-token and can't be used with a team-based token.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/integrations/slack (the `UpsertSlackIntegration` operationId).
 	UpsertSlackIntegrationWithResponse(ctx context.Context, body UpsertSlackIntegrationJSONRequestBody, reqEditors ...RequestEditorFn) (*UpsertSlackIntegrationResponse, error)
 
-	// DeleteSlackIntegrationWithResponse Delete slack integration
+	// DeleteSlackIntegrationWithResponse Delete Slack integration
 	//
-	// Remove the given slack integration from the Steadybit platform.
+	// Remove the given Slack integration from the Steadybit platform.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /api/integrations/slack/{id} (the `DeleteSlackIntegration` operationId).
 	DeleteSlackIntegrationWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteSlackIntegrationResponse, error)
 
-	// GetSlackIntegrationWithResponse Fetch a single slack integration
+	// GetSlackIntegrationWithResponse Fetch a single Slack integration
 	//
-	// Get all details of a single slack integration.
+	// Get all details of a single Slack integration.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35256,9 +35308,9 @@ func (c *ClientWithResponses) GetPreflightWebhookWithResponse(ctx context.Contex
 	return ParseGetPreflightWebhookResponse(rsp)
 }
 
-// GetSlackIntegrationsWithResponse Fetch a list of slack integrations
+// GetSlackIntegrationsWithResponse Fetch a list of Slack integrations
 //
-// Get a list of all existing slack integrations.
+// Get a list of all existing Slack integrations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -35271,9 +35323,9 @@ func (c *ClientWithResponses) GetSlackIntegrationsWithResponse(ctx context.Conte
 	return ParseGetSlackIntegrationsResponse(rsp)
 }
 
-// UpsertSlackIntegrationWithBodyWithResponse Create or update a slack integration
+// UpsertSlackIntegrationWithBodyWithResponse Create or update a Slack integration
 //
-// Insert or update a slack integration. With an `id`, that slack integration is updated; without one, a new slack integration is created.<br/>This endpoint requires an admin-token and can't be used with a team-based token.
+// Insert or update a Slack integration. With an `id`, that Slack integration is updated; without one, a new Slack integration is created.<br/>This endpoint requires an admin-token and can't be used with a team-based token.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35286,9 +35338,9 @@ func (c *ClientWithResponses) UpsertSlackIntegrationWithBodyWithResponse(ctx con
 	return ParseUpsertSlackIntegrationResponse(rsp)
 }
 
-// UpsertSlackIntegrationWithResponse Create or update a slack integration
+// UpsertSlackIntegrationWithResponse Create or update a Slack integration
 //
-// Insert or update a slack integration. With an `id`, that slack integration is updated; without one, a new slack integration is created.<br/>This endpoint requires an admin-token and can't be used with a team-based token.
+// Insert or update a Slack integration. With an `id`, that Slack integration is updated; without one, a new Slack integration is created.<br/>This endpoint requires an admin-token and can't be used with a team-based token.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -35301,9 +35353,9 @@ func (c *ClientWithResponses) UpsertSlackIntegrationWithResponse(ctx context.Con
 	return ParseUpsertSlackIntegrationResponse(rsp)
 }
 
-// DeleteSlackIntegrationWithResponse Delete slack integration
+// DeleteSlackIntegrationWithResponse Delete Slack integration
 //
-// Remove the given slack integration from the Steadybit platform.
+// Remove the given Slack integration from the Steadybit platform.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -35316,9 +35368,9 @@ func (c *ClientWithResponses) DeleteSlackIntegrationWithResponse(ctx context.Con
 	return ParseDeleteSlackIntegrationResponse(rsp)
 }
 
-// GetSlackIntegrationWithResponse Fetch a single slack integration
+// GetSlackIntegrationWithResponse Fetch a single Slack integration
 //
-// Get all details of a single slack integration.
+// Get all details of a single Slack integration.
 //
 // Returns a wrapper object for the known response body format(s).
 //

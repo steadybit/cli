@@ -1294,7 +1294,7 @@
             "description": "Version not matching"
           },
           "422": {
-            "description": "Validation error, Service was not created / updated"
+            "description": "Validation error, service was not created / updated"
           }
         }
       }
@@ -1557,7 +1557,7 @@
             "description": "Version not matching"
           },
           "422": {
-            "description": "Validation error, Service profile was not created / updated"
+            "description": "Validation error, service profile was not created / updated"
           }
         }
       }
@@ -2038,7 +2038,7 @@
           {
             "name": "experimentKey",
             "in": "query",
-            "description": "Filter association that are explicitly assigned to the given experimentKey. (There might still be associations for ALL Experiment Designs)",
+            "description": "Filter association that are explicitly assigned to the given experimentKey. (There might still be associations for all experiment designs)",
             "required": false,
             "schema": {
               "type": "string"
@@ -2287,8 +2287,8 @@
         "tags": [
           "Integrations"
         ],
-        "summary": "Fetch a list of slack integrations",
-        "description": "Get a list of all existing slack integrations.",
+        "summary": "Fetch a list of Slack integrations",
+        "description": "Get a list of all existing Slack integrations.",
         "operationId": "getSlackIntegrations",
         "responses": {
           "200": {
@@ -2312,8 +2312,8 @@
         "tags": [
           "Integrations"
         ],
-        "summary": "Create or update a slack integration",
-        "description": "Insert or update a slack integration. With an `id`, that slack integration is updated; without one, a new slack integration is created.<br/>This endpoint requires an admin-token and can't be used with a team-based token.",
+        "summary": "Create or update a Slack integration",
+        "description": "Insert or update a Slack integration. With an `id`, that Slack integration is updated; without one, a new Slack integration is created.<br/>This endpoint requires an admin-token and can't be used with a team-based token.",
         "operationId": "upsertSlackIntegration",
         "requestBody": {
           "content": {
@@ -2360,7 +2360,7 @@
             "description": "Slack integration with given `id` was not found"
           },
           "422": {
-            "description": "Validation error, slack integration was not created / updated"
+            "description": "Validation error, Slack integration was not created / updated"
           }
         }
       }
@@ -2935,7 +2935,7 @@
           {
             "name": "service",
             "in": "query",
-            "description": "Filter results by experiments linked to the given Service. If multiple services are specified, the experiment needs to be linked to all of them",
+            "description": "Filter results by experiments linked to the given service. If multiple services are specified, the experiment needs to be linked to all of them",
             "required": false,
             "schema": {
               "type": "array",
@@ -3378,7 +3378,7 @@
         },
         "responses": {
           "200": {
-            "description": "Experiment Template updated",
+            "description": "Experiment template updated",
             "content": {
               "application/json": {
                 "schema": {
@@ -3393,7 +3393,7 @@
             }
           },
           "201": {
-            "description": "Experiment Template created",
+            "description": "Experiment template created",
             "content": {
               "application/json": {
                 "schema": {
@@ -3702,7 +3702,7 @@
         },
         "responses": {
           "200": {
-            "description": "Experiment Templates imported"
+            "description": "Experiment templates imported"
           },
           "409": {
             "description": "If any of the templates to be imported already exist in the platform and overwrite is set to `false`"
@@ -4381,7 +4381,7 @@
         },
         "responses": {
           "200": {
-            "description": "Token created, Response body contains the newly generated token.<br/> Make sure to save the generated token as you can't read it again afterwards for security-reasons.",
+            "description": "Token created, response body contains the newly generated token.<br/> Make sure to save the generated token as you can't read it again afterwards for security-reasons.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4694,7 +4694,7 @@
             }
           },
           "404": {
-            "description": "Experiment Schedule couldn't be found."
+            "description": "Experiment schedule couldn't be found."
           }
         }
       },
@@ -4721,7 +4721,7 @@
             "description": "Experiment schedule deleted."
           },
           "404": {
-            "description": "Experiment Schedule couldn't be found."
+            "description": "Experiment schedule couldn't be found."
           }
         }
       },
@@ -4771,7 +4771,7 @@
             }
           },
           "404": {
-            "description": "Experiment Schedule couldn't be found."
+            "description": "Experiment schedule couldn't be found."
           },
           "422": {
             "description": "Validation error, schedule was not updated"
@@ -5830,8 +5830,8 @@
         "tags": [
           "Integrations"
         ],
-        "summary": "Fetch a single slack integration",
-        "description": "Get all details of a single slack integration.",
+        "summary": "Fetch a single Slack integration",
+        "description": "Get all details of a single Slack integration.",
         "operationId": "getSlackIntegration",
         "parameters": [
           {
@@ -5871,14 +5871,14 @@
         "tags": [
           "Integrations"
         ],
-        "summary": "Delete slack integration",
-        "description": "Remove the given slack integration from the Steadybit platform.",
+        "summary": "Delete Slack integration",
+        "description": "Remove the given Slack integration from the Steadybit platform.",
         "operationId": "deleteSlackIntegration",
         "parameters": [
           {
             "name": "id",
             "in": "path",
-            "description": "Unique identifier of a slack integration",
+            "description": "Unique identifier of a Slack integration",
             "required": true,
             "schema": {
               "type": "string",
@@ -6323,7 +6323,7 @@
           {
             "name": "tenantKey",
             "in": "query",
-            "description": "Key of the Steadybit tenant (only for SaaS customers). You can get the key from the Platform URL or by asking the Steadybit team",
+            "description": "Key of the Steadybit tenant (only for SaaS customers). You can get the key from the platform URL or by asking the Steadybit team",
             "required": true,
             "schema": {
               "type": "string"
@@ -6468,7 +6468,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Experiment Template found, response body contains the team details.",
+            "description": "Experiment template found, response body contains the team details.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6483,7 +6483,7 @@
             }
           },
           "404": {
-            "description": "Experiment Template with given `id` was not found"
+            "description": "Experiment template with given `id` was not found"
           }
         }
       },
@@ -6509,10 +6509,10 @@
         ],
         "responses": {
           "200": {
-            "description": "Experiment Template deleted"
+            "description": "Experiment template deleted"
           },
           "404": {
-            "description": "Experiment Template with given `id` was not found and thus not deleted"
+            "description": "Experiment template with given `id` was not found and thus not deleted"
           }
         }
       }
@@ -6766,7 +6766,7 @@
           {
             "name": "tenantKey",
             "in": "query",
-            "description": "Key of the Steadybit tenant (only for SaaS customers). You can get the key from the Platform URL or by asking the Steadybit team",
+            "description": "Key of the Steadybit tenant (only for SaaS customers). You can get the key from the platform URL or by asking the Steadybit team",
             "required": true,
             "schema": {
               "type": "string"
@@ -6849,7 +6849,7 @@
           {
             "name": "tenantKey",
             "in": "query",
-            "description": "Key of the Steadybit tenant. You can get the key from the Platform URL or by asking the Steadybit team",
+            "description": "Key of the Steadybit tenant. You can get the key from the platform URL or by asking the Steadybit team",
             "required": true,
             "schema": {
               "type": "string"
@@ -7176,7 +7176,7 @@
             ]
           }
         },
-        "description": "Add a Member to a Team by providing the username or the email.",
+        "description": "Add a member to a team by providing the username or the email.",
         "example": {
           "members": [
             {
@@ -7614,7 +7614,7 @@
           },
           "openOnTab": {
             "type": "string",
-            "description": "The Explorer tab this view opens on. Omit it for the landscape, which is the default.",
+            "description": "The explorer tab this view opens on. Omit it for the landscape, which is the default.",
             "enum": [
               "LANDSCAPE",
               "TARGETS",
@@ -7686,7 +7686,7 @@
           },
           "openOnTab": {
             "type": "string",
-            "description": "The Explorer tab this view opens on. Omit it for the landscape, which is the default.",
+            "description": "The explorer tab this view opens on. Omit it for the landscape, which is the default.",
             "enum": [
               "LANDSCAPE",
               "TARGETS",
@@ -7847,14 +7847,14 @@
             "maxLength": 255,
             "minLength": 0,
             "type": "string",
-            "description": "Identifier of the logo used to identify the team in the Platform UI",
+            "description": "Identifier of the logo used to identify the team in the platform UI",
             "example": "1"
           },
           "logoColor": {
             "maxLength": 255,
             "minLength": 0,
             "type": "string",
-            "description": "Color scheme of the logo used to identify the team in the Platform UI",
+            "description": "Color scheme of the logo used to identify the team in the platform UI",
             "example": "cyanDark"
           },
           "allowedActions": {
@@ -7973,14 +7973,14 @@
             "maxLength": 255,
             "minLength": 0,
             "type": "string",
-            "description": "Identifier of the logo used to identify the team in the Platform UI",
+            "description": "Identifier of the logo used to identify the team in the platform UI",
             "example": "1"
           },
           "logoColor": {
             "maxLength": 255,
             "minLength": 0,
             "type": "string",
-            "description": "Color scheme of the logo used to identify the team in the Platform UI",
+            "description": "Color scheme of the logo used to identify the team in the platform UI",
             "example": "cyanDark"
           },
           "allowedActions": {
@@ -8718,7 +8718,7 @@
             "maxLength": 255,
             "minLength": 0,
             "type": "string",
-            "description": "Identifier of the logo used to identify the service in the Platform UI",
+            "description": "Identifier of the logo used to identify the service in the platform UI",
             "example": "service-router",
             "default": "service"
           },
@@ -8726,7 +8726,7 @@
             "maxLength": 255,
             "minLength": 0,
             "type": "string",
-            "description": "Color scheme of the logo used to identify the service in the Platform UI",
+            "description": "Color scheme of the logo used to identify the service in the platform UI",
             "example": "orangeLight",
             "default": "blue"
           },
@@ -8734,14 +8734,14 @@
             "maxLength": 20000,
             "minLength": 0,
             "type": "string",
-            "description": "Query-Language predicate, specifies the targets belonging to this Service",
+            "description": "Query language predicate, specifies the targets belonging to this service",
             "example": "aws.account=\"123\" OR aws.account=\"456\""
           },
           "validations": {
             "maxItems": 20,
             "minItems": 0,
             "type": "array",
-            "description": "List of validations to be executed against the service",
+            "description": "List of validations to be executed against the service. A validation takes no 'duration' parameter, even where its action requires one in an experiment: each experiment's service-validation step runs the validations for its own duration.",
             "items": {
               "$ref": "#/components/schemas/ExperimentStepActionAO"
             }
@@ -8883,7 +8883,7 @@
             "maxLength": 255,
             "minLength": 0,
             "type": "string",
-            "description": "Identifier of the logo used to identify the service in the Platform UI",
+            "description": "Identifier of the logo used to identify the service in the platform UI",
             "example": "service-router",
             "default": "service"
           },
@@ -8891,7 +8891,7 @@
             "maxLength": 255,
             "minLength": 0,
             "type": "string",
-            "description": "Color scheme of the logo used to identify the service in the Platform UI",
+            "description": "Color scheme of the logo used to identify the service in the platform UI",
             "example": "orangeLight",
             "default": "blue"
           },
@@ -8899,14 +8899,14 @@
             "maxLength": 20000,
             "minLength": 0,
             "type": "string",
-            "description": "Query-Language predicate, specifies the targets belonging to this Service",
+            "description": "Query language predicate, specifies the targets belonging to this service",
             "example": "aws.account=\"123\" OR aws.account=\"456\""
           },
           "validations": {
             "maxItems": 20,
             "minItems": 0,
             "type": "array",
-            "description": "List of validations to be executed against the service",
+            "description": "List of validations to be executed against the service. A validation takes no 'duration' parameter, even where its action requires one in an experiment: each experiment's service-validation step runs the validations for its own duration.",
             "items": {
               "$ref": "#/components/schemas/ExperimentStepActionAO"
             }
@@ -9867,7 +9867,7 @@
           },
           "id": {
             "type": "string",
-            "description": "Id of an existing Property-Association. A new association will be created if no id is provided or no matching association could be found",
+            "description": "Id of an existing property association. A new association will be created if no id is provided or no matching association could be found",
             "format": "uuid",
             "nullable": true
           },
@@ -9938,7 +9938,7 @@
           },
           "id": {
             "type": "string",
-            "description": "Id of the Property-Association.",
+            "description": "Id of the property association.",
             "format": "uuid"
           },
           "version": {
@@ -10196,7 +10196,7 @@
           },
           "url": {
             "type": "string",
-            "description": "The Slack webhook url",
+            "description": "The Slack webhook URL",
             "example": "https://hooks.slack.com/services/<redacted>"
           },
           "events": {
@@ -10215,12 +10215,12 @@
           "channel": {
             "minLength": 1,
             "type": "string",
-            "description": "The name of the slack channel",
+            "description": "The name of the Slack channel",
             "example": "#steadybit-notifications"
           },
           "iconUrl": {
             "type": "string",
-            "description": "The icon URL of the slack channel, defaults to the Steadybit logo.",
+            "description": "The icon URL of the Slack channel, defaults to the Steadybit logo.",
             "example": "https://platform.steadybit.com/assets/logo512.png"
           }
         }
@@ -10271,7 +10271,7 @@
           },
           "url": {
             "type": "string",
-            "description": "The Slack webhook url",
+            "description": "The Slack webhook URL",
             "example": "https://hooks.slack.com/services/<redacted>"
           },
           "events": {
@@ -10290,12 +10290,12 @@
           "channel": {
             "minLength": 1,
             "type": "string",
-            "description": "The name of the slack channel",
+            "description": "The name of the Slack channel",
             "example": "#steadybit-notifications"
           },
           "iconUrl": {
             "type": "string",
-            "description": "The icon URL of the slack channel, defaults to the Steadybit logo.",
+            "description": "The icon URL of the Slack channel, defaults to the Steadybit logo.",
             "example": "https://platform.steadybit.com/assets/logo512.png"
           }
         }
@@ -12383,11 +12383,11 @@
           },
           "templateIds": {
             "type": "array",
-            "description": "Optional list of Template IDs to import into the platform. If not provided, all templates from the hub will be imported.",
+            "description": "Optional list of template IDs to import into the platform. If not provided, all templates from the hub will be imported.",
             "nullable": true,
             "items": {
               "type": "string",
-              "description": "Optional list of Template IDs to import into the platform. If not provided, all templates from the hub will be imported.",
+              "description": "Optional list of template IDs to import into the platform. If not provided, all templates from the hub will be imported.",
               "format": "uuid"
             }
           }
@@ -13244,7 +13244,7 @@
           "environmentName": {
             "minLength": 1,
             "type": "string",
-            "description": "The name of the environment of which the pieces of Advice should be listed",
+            "description": "The name of the environment of which the pieces of advice should be listed",
             "example": "Global"
           },
           "query": {
@@ -13312,7 +13312,7 @@
                   "limit",
                   "cpu"
                 ],
-                "status": "Validation needed",
+                "status": "VALIDATION_NEEDED",
                 "summary": "You already took action and configured a CPU limit. Validate your configuration via an experiment."
               },
               "url": "https://platform.steadybit.com/permalink/advice/eyAiZW52..."
@@ -13331,7 +13331,7 @@
                   "request",
                   "cpu"
                 ],
-                "status": "Validation needed",
+                "status": "VALIDATION_NEEDED",
                 "summary": "You specified a CPU request that informs Kubernetes decision where to schedule your pods of *activemq*.\nPlease confirm that your requested CPU share is reasonable for your type of application."
               },
               "url": "https://platform.steadybit.com/permalink/advice/eyAiZW52..."
@@ -13370,7 +13370,7 @@
               "limit",
               "cpu"
             ],
-            "status": "Validation needed",
+            "status": "VALIDATION_NEEDED",
             "summary": "You already took action and configured a CPU limit. Validate your configuration via an experiment."
           },
           "url": "https://platform.steadybit.com/permalink/advice/eyAiZW52..."
@@ -13407,8 +13407,8 @@
           },
           "status": {
             "type": "string",
-            "description": "Current status of the advice applied to the referenced target. One of 'Action Needed', 'Validation needed', 'Implemented'.",
-            "example": "Validation needed"
+            "description": "Current status of the advice applied to the referenced target. One of `ACTION_NEEDED`, `VALIDATION_NEEDED`, `IMPLEMENTED`.",
+            "example": "VALIDATION_NEEDED"
           },
           "summary": {
             "minLength": 1,
@@ -13426,7 +13426,7 @@
             "limit",
             "cpu"
           ],
-          "status": "Validation needed",
+          "status": "VALIDATION_NEEDED",
           "summary": "You already took action and configured a CPU limit. Validate your configuration via an experiment."
         }
       },
@@ -13475,7 +13475,7 @@
             "maxLength": 255,
             "minLength": 0,
             "type": "string",
-            "description": "Name of the Access Token to document its purpose",
+            "description": "Name of the access token to document its purpose",
             "example": "CI/CD access token"
           },
           "type": {
@@ -13523,7 +13523,7 @@
             "maxLength": 255,
             "minLength": 0,
             "type": "string",
-            "description": "Name of the Access Token to document its purpose",
+            "description": "Name of the access token to document its purpose",
             "example": "CI/CD access token"
           },
           "type": {
@@ -13984,14 +13984,14 @@
             "maxLength": 255,
             "minLength": 0,
             "type": "string",
-            "description": "Identifier of the logo used to identify the service in the Platform UI",
+            "description": "Identifier of the logo used to identify the service in the platform UI",
             "example": "1"
           },
           "logoColor": {
             "maxLength": 255,
             "minLength": 0,
             "type": "string",
-            "description": "Color scheme of the logo used to identify the service in the Platform UI",
+            "description": "Color scheme of the logo used to identify the service in the platform UI",
             "example": "blue"
           }
         }
@@ -16081,20 +16081,51 @@
       },
       "AuditLogTrigger": {
         "required": [
+          "channel",
           "triggerType"
         ],
         "type": "object",
         "properties": {
+          "channel": {
+            "type": "string",
+            "description": "Where the event came from",
+            "example": "UI",
+            "enum": [
+              "UI",
+              "API",
+              "CLI",
+              "MCP",
+              "STEADYBUDDY",
+              "IDENTITY_PROVIDER",
+              "SYSTEM"
+            ]
+          },
+          "conversationId": {
+            "type": "string",
+            "description": "The SteadyBuddy conversation the event happened in. Only for the channel STEADYBUDDY.",
+            "nullable": true
+          },
+          "autoMode": {
+            "type": "boolean",
+            "description": "Whether SteadyBuddy was in auto mode, acting without asking. Only for the channel STEADYBUDDY.",
+            "nullable": true
+          },
           "triggerType": {
             "minLength": 1,
-            "type": "string"
+            "type": "string",
+            "description": "HTTP_REQUEST when a request caused the event, INTERNAL when the platform caused it on its own",
+            "example": "HTTP_REQUEST"
           }
         },
-        "description": "The trigger that caused the event to happen",
+        "description": "What caused the event: its channel, and for an HTTP_REQUEST the client's userAgent and ipAddress (personal data) and the X-Forwarded-For header (forwardedFor)",
         "nullable": true,
         "example": {
+          "triggerType": "HTTP_REQUEST",
+          "channel": "STEADYBUDDY",
+          "conversationId": "jane.doe:1798455540821",
+          "autoMode": true,
           "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36",
-          "triggerType": "HTTP_REQUEST"
+          "ipAddress": "203.0.113.7"
         }
       },
       "BatchPrincipalAL": {
@@ -16641,7 +16672,7 @@
           },
           "name": {
             "type": "string",
-            "description": "Name of the Access Token to document e.g. its purpose",
+            "description": "Name of the access token to document e.g. its purpose",
             "example": "CI/CD access token"
           },
           "team": {
@@ -16837,7 +16868,7 @@
               },
               "value": {
                 "type": "object",
-                "description": "The value that should be added to the list. Number in case of a numeric list, String otherwise",
+                "description": "The value that should be added to the list. Number in case of a numeric list, string otherwise",
                 "example": "This looks interesting!"
               }
             }
@@ -17245,6 +17276,14 @@
                 "origin": "EXECUTION"
               }
             }
+          },
+          "properties": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "The property values of this execution, keyed by property key: the values the run was started with, plus those set while it ran. A preflight webhook can check them, e.g. a change request number, before the run starts.",
+            "example": {
+              "change-request": "CR-1234"
+            }
           }
         },
         "description": "The execution of a single experiment.",
@@ -17258,6 +17297,9 @@
           "createdVia": "UI",
           "experimentVersion": "5",
           "state": "CREATED",
+          "properties": {
+            "change-request": "CR-1234"
+          },
           "steps": [
             {
               "ignoreFailure": false,

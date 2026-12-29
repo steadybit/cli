@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- `audit-log` shows how each change was made in a new column: through the UI, the API, the
+  CLI, MCP, SteadyBuddy (marked when it acted in auto mode, without asking), an identity
+  provider, or by the platform itself. Entries of a platform release that does not record
+  it yet leave the column empty.
+
 ## v6.6.2
 
 - The GitHub Action installs the CLI on Windows runners again: Git Bash there no longer

@@ -56,13 +56,15 @@ func Show(ctx context.Context, c *platform.Client, o Options) error {
 		table.Column{Name: "time", Title: "Time", Alignment: table.Left},
 		table.Column{Name: "event", Title: "Event", Alignment: table.Left},
 		table.Column{Name: "by", Title: "By", Alignment: table.Left},
+		table.Column{Name: "via", Title: "Via", Alignment: table.Left},
 		table.Column{Name: "team", Title: "Team", Alignment: table.Left},
 		table.Column{Name: "environment", Title: "Environment", Alignment: table.Left},
 	)
 	for _, e := range entries {
 		entry, _ := e.(*jsyaml.Map)
 		t.AddRow(table.Default, table.Cell("time", field(entry, "eventTime")), table.Cell("event", field(entry, "eventName")),
-			table.Cell("by", principal(entry)), table.Cell("team", field(entry, "team", "key")), table.Cell("environment", field(entry, "environment", "name")))
+			table.Cell("by", principal(entry)), table.Cell("via", channel(entry)), table.Cell("team", field(entry, "team", "key")),
+			table.Cell("environment", field(entry, "environment", "name")))
 	}
 	t.Print()
 	return nil
@@ -82,6 +84,16 @@ func principal(entry *jsyaml.Map) string {
 		return "batch job"
 	}
 	return ""
+}
+
+// channel names how it was done - UI, API, CLI, MCP, STEADYBUDDY, IDENTITY_PROVIDER or SYSTEM - and whether
+// SteadyBuddy acted in auto mode, without asking. Empty for an entry of a platform that does not record it yet.
+func channel(entry *jsyaml.Map) string {
+	via := field(entry, "trigger", "channel")
+	if field(entry, "trigger", "autoMode") == "true" {
+		return via + " (auto mode)"
+	}
+	return via
 }
 
 func field(m *jsyaml.Map, path ...string) string {

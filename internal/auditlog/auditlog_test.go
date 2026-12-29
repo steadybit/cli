@@ -18,9 +18,10 @@ import (
 var ctx = context.Background()
 
 const entries = `[
- {"id":"a","eventName":"experiment.created","eventTime":"2026-09-01T10:00:00Z","principal":{"principalType":"USER","name":"Jane Doe","username":"u-1"},"tenant":{"key":"demo","name":"Demo"},"team":{"id":"t","key":"ADM","name":"Admins"}},
- {"id":"b","eventName":"environment.deleted","eventTime":"2026-09-02T11:00:00Z","principal":{"principalType":"ACCESS_TOKEN","name":"CI/CD","tokenType":"ADMIN"},"tenant":{"key":"demo","name":"Demo"},"environment":{"id":"e","name":"Prod","predicate":{}}},
- {"id":"c","eventName":"advice.updated","eventTime":"2026-09-03T12:00:00Z","principal":{"principalType":"BATCH_JOB","username":"system"},"tenant":{"key":"demo","name":"Demo"}}
+ {"id":"a","eventName":"experiment.created","eventTime":"2026-09-01T10:00:00Z","principal":{"principalType":"USER","name":"Jane Doe","username":"u-1"},"tenant":{"key":"demo","name":"Demo"},"team":{"id":"t","key":"ADM","name":"Admins"},"trigger":{"triggerType":"HTTP_REQUEST","channel":"UI"}},
+ {"id":"b","eventName":"environment.deleted","eventTime":"2026-09-02T11:00:00Z","principal":{"principalType":"ACCESS_TOKEN","name":"CI/CD","tokenType":"ADMIN"},"tenant":{"key":"demo","name":"Demo"},"environment":{"id":"e","name":"Prod","predicate":{}},"trigger":{"triggerType":"HTTP_REQUEST","channel":"CLI"}},
+ {"id":"c","eventName":"advice.updated","eventTime":"2026-09-03T12:00:00Z","principal":{"principalType":"BATCH_JOB","username":"system"},"tenant":{"key":"demo","name":"Demo"}},
+ {"id":"d","eventName":"experiment.updated","eventTime":"2026-09-04T13:00:00Z","principal":{"principalType":"USER","name":"Jane Doe","username":"u-1"},"tenant":{"key":"demo","name":"Demo"},"trigger":{"triggerType":"HTTP_REQUEST","channel":"STEADYBUDDY","conversationId":"c-1","autoMode":true}}
 ]`
 
 func TestShowsWhoDidWhat(t *testing.T) {
@@ -32,9 +33,10 @@ func TestShowsWhoDidWhat(t *testing.T) {
 	})
 
 	require.NoError(t, err)
-	assert.Contains(t, out, "│ 2026-09-01T10:00:00Z │ experiment.created  │ Jane Doe    │ ADM  │             │")
-	assert.Contains(t, out, "│ 2026-09-02T11:00:00Z │ environment.deleted │ token CI/CD │      │ Prod        │")
-	assert.Contains(t, out, "│ 2026-09-03T12:00:00Z │ advice.updated      │ batch job   │      │             │")
+	assert.Contains(t, out, "│ 2026-09-01T10:00:00Z │ experiment.created  │ Jane Doe    │ UI                      │ ADM  │             │")
+	assert.Contains(t, out, "│ 2026-09-02T11:00:00Z │ environment.deleted │ token CI/CD │ CLI                     │      │ Prod        │")
+	assert.Contains(t, out, "│ 2026-09-03T12:00:00Z │ advice.updated      │ batch job   │                         │      │             │")
+	assert.Contains(t, out, "│ 2026-09-04T13:00:00Z │ experiment.updated  │ Jane Doe    │ STEADYBUDDY (auto mode) │      │             │")
 	q := p.Requests("GET /api/audit-log")[0].Query
 	assert.Equal(t, []string{"2026-09-01T00:00:00Z"}, q["from"])
 	assert.Equal(t, []string{"2026-09-08T12:00:00+02:00"}, q["to"])
@@ -77,7 +79,7 @@ func TestJQFiltersTheEntries(t *testing.T) {
 	out, err := platformtest.Stdout(t, func() error { return auditlog.Show(ctx, p.Client, auditlog.Options{}) })
 
 	require.NoError(t, err)
-	assert.Equal(t, "3\n", out)
+	assert.Equal(t, "4\n", out)
 }
 
 func TestSaysWhenThereAreNoEntries(t *testing.T) {
