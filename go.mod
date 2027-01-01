@@ -9,8 +9,8 @@ tool github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen
 require (
 	github.com/google/uuid v1.6.0
 	github.com/itchyny/gojq v0.12.21
-	github.com/mattn/go-runewidth v0.0.33
-	github.com/oapi-codegen/runtime v1.10.0
+	github.com/mattn/go-runewidth v0.0.34
+	github.com/oapi-codegen/runtime v1.10.1
 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.1.0
